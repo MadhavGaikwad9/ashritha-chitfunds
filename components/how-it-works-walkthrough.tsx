@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 
 const steps = [
@@ -12,27 +9,59 @@ const steps = [
   { title: "Obligations continue as agreed", text: "Selection does not by itself end a subscriber's obligations. Review the agreement for remaining contributions and other responsibilities." }
 ];
 
-export function HowItWorksWalkthrough() {
-  const [active, setActive] = useState(0);
-  const step = steps[active];
+const formatStep = (step: number) => String(step).padStart(2, "0");
 
+export function HowItWorksWalkthrough() {
   return (
     <section className="walkthrough" aria-label="Interactive chit fund walkthrough">
-      <div className="walkthrough-index">
-        <span className="eyebrow">A simple walkthrough</span>
-        <div className="step-count"><strong>0{active + 1}</strong><span> / 0{steps.length}</span></div>
-        <div className="step-track" aria-hidden="true">{steps.map((item, index) => <span key={item.title} className={index <= active ? "is-active" : ""} />)}</div>
-      </div>
-      <div className="walkthrough-body" aria-live="polite">
-        <span className="eyebrow">Step {active + 1}</span>
-        <h2>{step.title}</h2>
-        <p>{step.text}</p>
-        <div className="walkthrough-actions">
-          <button type="button" className="icon-button" onClick={() => setActive((current) => Math.max(0, current - 1))} disabled={active === 0} aria-label="Previous step"><ArrowLeft size={17} /></button>
-          <button type="button" className="icon-button" onClick={() => setActive((current) => Math.min(steps.length - 1, current + 1))} disabled={active === steps.length - 1} aria-label="Next step"><ArrowRight size={17} /></button>
-          <button type="button" className="reset-button" onClick={() => setActive(0)}><RotateCcw size={14} /> Start again</button>
-        </div>
-      </div>
+      {steps.map((step, stepIndex) => {
+        const stepId = `walkthrough-step-${stepIndex + 1}`;
+
+        return (
+          <article
+            key={step.title}
+            id={stepId}
+            className="walkthrough-step"
+            tabIndex={-1}
+            aria-labelledby={`${stepId}-title`}
+          >
+            <div className="walkthrough-index">
+              <span className="eyebrow">A simple walkthrough</span>
+              <div className="step-count"><strong>{formatStep(stepIndex + 1)}</strong><span> / {formatStep(steps.length)}</span></div>
+              <nav className="step-track" aria-label="Walkthrough steps">
+                {steps.map((item, index) => (
+                  <a
+                    key={item.title}
+                    href={`#walkthrough-step-${index + 1}`}
+                    aria-label={`Go to step ${index + 1}: ${item.title}`}
+                    aria-current={index === stepIndex ? "step" : undefined}
+                  >
+                    {formatStep(index + 1)}
+                  </a>
+                ))}
+              </nav>
+            </div>
+            <div className="walkthrough-body" aria-live="polite">
+              <span className="eyebrow">Step {stepIndex + 1}</span>
+              <h2 id={`${stepId}-title`}>{step.title}</h2>
+              <p>{step.text}</p>
+              <div className="walkthrough-actions">
+                {stepIndex === 0 ? (
+                  <button type="button" className="icon-button" disabled aria-label="Previous step"><ArrowLeft size={17} /></button>
+                ) : (
+                  <a className="icon-button" href={`#walkthrough-step-${stepIndex}`} aria-label="Previous step"><ArrowLeft size={17} /></a>
+                )}
+                {stepIndex === steps.length - 1 ? (
+                  <button type="button" className="icon-button" disabled aria-label="Next step"><ArrowRight size={17} /></button>
+                ) : (
+                  <a className="icon-button" href={`#walkthrough-step-${stepIndex + 2}`} aria-label="Next step"><ArrowRight size={17} /></a>
+                )}
+                <a className="reset-button" href="#walkthrough-step-1"><RotateCcw size={14} /> Start again</a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
     </section>
   );
 }

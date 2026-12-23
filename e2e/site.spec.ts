@@ -112,15 +112,33 @@ test("branch search provides an empty state and recovers", async ({ page }) => {
   await expect(page.getByText("Central Area Sample")).toBeVisible();
 });
 
-test("walkthrough advances, goes back, and resets", async ({ page }) => {
+test("walkthrough supports direct step selection, arrows, and reset", async ({ page }) => {
   await page.goto("/how-it-works/");
-  await page.getByRole("button", { name: "Next step" }).click();
-  await expect(page.getByText("Step 2", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Previous step" }).click();
+  await page.getByRole("link", { name: "Next step" }).click();
+  await expect(page.getByRole("heading", { name: "Each subscriber contributes" })).toBeVisible();
+  await page.getByRole("link", { name: "Go to step 4: The gross amount is considered" }).click();
+  await expect(page.getByRole("heading", { name: "The gross amount is considered" })).toBeVisible();
+  await page.getByRole("link", { name: "Previous step" }).click();
+  await expect(page.getByRole("heading", { name: "A subscriber is selected" })).toBeVisible();
+  await page.getByRole("link", { name: "Next step" }).click();
+  await expect(page.getByRole("heading", { name: "The gross amount is considered" })).toBeVisible();
+  await page.getByRole("link", { name: "Go to step 6: Obligations continue as agreed" }).click();
+  await expect(page.getByRole("heading", { name: "Obligations continue as agreed" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Next step" })).toBeDisabled();
+  await page.getByRole("link", { name: "Go to step 1: A group agrees to participate" }).click();
   await expect(page.getByText("Step 1", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Next step" }).click();
-  await page.getByRole("button", { name: "Start again" }).click();
-  await expect(page.getByText("Step 1", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Previous step" })).toBeDisabled();
+  await page.getByRole("link", { name: "Next step" }).click();
+  await page.getByRole("link", { name: "Start again" }).click();
+  await expect(page.getByRole("heading", { name: "A group agrees to participate" })).toBeVisible();
+});
+
+test("home hero provides direct routes to the main customer guides", async ({ page }) => {
+  await page.goto("/");
+  const heroCards = page.locator(".hero-action-cards");
+  await expect(heroCards.getByRole("link", { name: /Understand the process/ })).toHaveAttribute("href", "/how-it-works/");
+  await expect(heroCards.getByRole("link", { name: /Explore example calculations/ })).toHaveAttribute("href", "/examples/");
+  await expect(heroCards.getByRole("link", { name: /Prepare your questions/ })).toHaveAttribute("href", "/questions/");
 });
 
 test("checklist supports selecting, removing, copying, printing, and clearing", async ({ page, context }) => {

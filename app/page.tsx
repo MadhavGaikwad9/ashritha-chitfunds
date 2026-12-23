@@ -18,9 +18,24 @@ export default function HomePage() {
           <div className="hero-actions"><ButtonLink href="/how-it-works/">How chit funds work</ButtonLink><Link className="quiet-link" href="/questions/">Browse customer questions <ArrowRight size={16} /></Link></div>
           <span className="hero-footnote">Understand the terms. Review the agreement. Ask questions.</span>
         </div>
-        <div className="hero-art" aria-label="Abstract geometric illustration">
-          <div className="art-frame"><div className="art-disc"><span className="art-ring ring-one" /><span className="art-ring ring-two" /><span className="art-core">A</span><span className="art-orbit orbit-one" /><span className="art-orbit orbit-two" /></div><div className="art-caption"><span>01 / 06</span><span>Made for understanding</span></div></div>
-          <span className="art-side-note">ASHRITHA CHIT FUNDS · CUSTOMER INFORMATION</span>
+        <div className="hero-art">
+          <div className="hero-action-cards" aria-label="Explore customer information">
+            <Link className="hero-action-card" href="/how-it-works/">
+              <span className="hero-card-icon"><Compass size={20} aria-hidden="true" /></span>
+              <span><strong>Understand the process</strong><small>Learn the key steps and responsibilities.</small></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <Link className="hero-action-card" href="/examples/">
+              <span className="hero-card-icon"><span aria-hidden="true">₹</span></span>
+              <span><strong>Explore example calculations</strong><small>See how illustrative figures are worked out.</small></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <Link className="hero-action-card" href="/questions/">
+              <span className="hero-card-icon"><CircleHelp size={20} aria-hidden="true" /></span>
+              <span><strong>Prepare your questions</strong><small>Find answers before speaking with a representative.</small></span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
       <div className="hero-meta"><span>Corporate information</span><span>Educational examples</span><span>Customer guidance</span><span className="meta-arrow"><ArrowDownRight size={18} /></span></div>
